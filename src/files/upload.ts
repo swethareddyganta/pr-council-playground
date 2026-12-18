@@ -1,0 +1,21 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { Request, Response } from "express";
+
+const UPLOAD_DIR = "/var/app/uploads";
+
+export function download(req: Request, res: Response) {
+  const name = String(req.params.name);
+  const file = path.join(UPLOAD_DIR, name);
+  if (!fs.existsSync(file)) {
+    return res.status(404).end();
+  }
+  const data = fs.readFileSync(file);
+  res.send(data);
+}
+
+export async function remove(req: Request, res: Response) {
+  const file = path.join(UPLOAD_DIR, String(req.params.name));
+  fs.promises.unlink(file);
+  res.status(204).end();
+}
