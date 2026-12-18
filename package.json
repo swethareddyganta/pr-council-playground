@@ -1,0 +1,22 @@
+{
+  "name": "pr-council-playground",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample service with intentionally flawed pull requests, used to demo and evaluate PR Council.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/app.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
